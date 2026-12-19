@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>Todo</h1>
+      <p class="app__subtitle">Saved in this browser, so your list is here when you come back.</p>
+    </header>
+
+    <form class="new-todo" id="new-todo-form" autocomplete="off">
+      <label for="new-todo-input" class="visually-hidden">New task</label>
+      <input
+        id="new-todo-input"
+        class="new-todo__input"
+        type="text"
+        placeholder="What needs to be done?"
+        maxlength="200"
+        autofocus
+      />
+      <button type="submit" class="btn btn--primary">Add</button>
+    </form>
+
+    <section class="list-section" aria-label="Tasks">
+      <div class="toolbar" id="toolbar">
+        <label class="toggle-all">
+          <input type="checkbox" id="toggle-all" />
+          <span>Mark all complete</span>
+        </label>
+      </div>
+
+      <ul class="todo-list" id="todo-list"></ul>
+
+      <p class="empty-state" id="empty-state">Nothing here yet. Add your first task above.</p>
+    </section>
+
+    <footer class="app__footer" id="footer">
+      <span class="count" id="count" aria-live="polite"></span>
+      <nav class="filters" aria-label="Filter tasks">
+        <button type="button" class="filter" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="active">Active</button>
+        <button type="button" class="filter" data-filter="completed">Completed</button>
+      </nav>
+      <button type="button" class="btn btn--link" id="clear-completed">Clear completed</button>
+    </footer>
+
+    <p class="hint">Double-click a task to edit it. Press Enter to save or Escape to cancel.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
